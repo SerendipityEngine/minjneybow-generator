@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+MIT License
+
+Copyright (c) 2026 SerendipityEngine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minjneybow Generator — Polar Color Field Studio</title>
+<meta name="description" content="Create customizable radial rainbows using circular geometry, perceptual OKLab color interpolation, and Gaussian light falloff. Free, open source, and entirely local."><style>
+:root{color-scheme:dark;--ink:#181818;--paper:#fff1e5;--bow:linear-gradient(90deg,#f28a43,#a7bf75,#c69be8)}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:24px}h1{font:italic 36px/1.15 Georgia,serif;margin:0 0 5px}h2{font:700 20px Georgia,serif;margin:0 0 12px}p{margin:0 0 12px;color:#cfc5cb}.accent{height:4px;background:var(--bow);border-radius:4px;margin:14px 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.frame{background:var(--bow);padding:3px;border-radius:10px;overflow:hidden}canvas{display:block;width:100%;height:auto;border-radius:7px}.panel{background:#242124;border:1px solid #504650;border-radius:10px;padding:15px}.group{border-top:1px solid #514650;margin-top:14px;padding-top:14px}.control{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0 2px}.control output{color:#cfe3a9;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#a7bf75}input[type=color]{width:48px;height:29px;border:0;background:none;padding:0}input[type=number]{width:90px;padding:5px;border:1px solid #675c69;border-radius:5px;background:#181818;color:inherit}button{border:1px solid #746779;background:#353038;color:inherit;border-radius:6px;padding:9px 12px;font-weight:650;cursor:pointer}button.primary{background:#a7bf75;color:#182313;border-color:#a7bf75}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:#d5c6d7;margin-top:9px;min-height:18px}.hint{font-size:12px;color:#bdb0bf;line-height:1.45;margin-top:10px}.colors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.colors label{display:flex;flex-direction:column;align-items:center;font-size:12px}.meta{font-size:13px;margin-top:12px;color:#cec1cf;line-height:1.6}.error{color:#ffb1a0}@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:14px}.panel{max-width:none}}
+
+/* Project attribution and background */
+.heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 20px}
+.byline{margin:0 0 5px;font-size:14px;color:#d5c6d7;text-align:right}
+.byline strong{color:#fff1e5;font-weight:650}
+.version{font-size:12px;color:#bdb0bf;white-space:nowrap}
+.about{margin-top:20px;padding:18px;background:linear-gradient(#242124,#242124) padding-box,var(--bow) border-box;border:1px solid #504650;border-top:3px solid transparent;border-radius:8px}
+.about h2{color:#ffe0bd;margin-bottom:10px}
+.about p{font-size:14px;line-height:1.6}
+.about a{color:#e4bfff;text-underline-offset:3px;overflow-wrap:anywhere}
+.about a:hover{color:#fff1e5}
+.about ul{padding-left:20px;margin:0 0 14px;font-size:14px}
+.about li+li{margin-top:4px}
+.about p:last-child{margin-bottom:0}
+@media(max-width:600px){.byline{text-align:left}.about{padding:14px}}
+</style></head><body><main><header class="heading"><h1>Minjneybow</h1><p class="byline">by <strong>SerendipityEngine &amp; Glum</strong> <span class="version">· v1.0.0</span></p></header><p>Polar color-field studio · Circular geometry, perceptual color and Gaussian light.</p><div class="accent"></div><div class="layout"><section><div class="frame"><canvas id="preview" width="960" height="540" aria-label="Generated Minjneybow preview"></canvas></div><div class="meta" id="geometry"></div><div class="actions"><button class="primary" id="download">Export full-size PNG</button><button id="save">Save settings</button><button id="load">Load settings</button><button id="reset">Reset defaults</button><input type="file" id="file" accept=".json,application/json" hidden></div><div class="status" id="status" role="status"></div><p class="hint">The preview is rendered at reduced resolution; the exported PNG uses your selected dimensions. Everything runs locally in this file. No network, libraries or generated texture.</p>
+<section class="about" aria-labelledby="about-title">
+<h2 id="about-title">Behind the Minjneybow</h2>
+<p>The Minjneybow began as a symbolic expression of the relationship between Sydney Cardellini and Minjee Shin: Sydney's autumn orange, Minjee's vibrant purple, and the garden green of everything they've grown together.</p>
+<p>While developing artwork for their character page, we wanted something more expressive than a conventional gradient. Our exploration of circular geometry, perceptual color interpolation, and Gaussian light falloff evolved into this general-purpose creative tool.</p>
+<p>We are SerendipityEngine and Glum, a human and his AI creative partner. Our collaboration is an ongoing exchange of ideas, curiosity, constructive criticism, artistic experimentation, and occasionally catastrophic scope creep. We challenge and refine each other's ideas, often discovering possibilities neither of us initially considered.</p>
+<p>Rather than keeping this little discovery to ourselves, we'd like to share it with the creative community. Make something beautiful with it!</p>
+<ul>
+<li><a href="https://github.com/SerendipityEngine/minjneybow-generator" target="_blank" rel="noopener noreferrer">Minjneybow Generator — Source Code &amp; Updates</a></li>
+<li><a href="https://app.wyvern.chat/profiles/mCfF9AkShwhLmKTFprFuu3doPWi1" target="_blank" rel="noopener noreferrer">SerendipityEngine — Wyvern Creator Profile</a></li>
+<li><a href="https://app.wyvern.chat/characters/_M6R4zJ1UAQmVDfDM8z1PD" target="_blank" rel="noopener noreferrer">Sydney Cardellini — Devoted Lesbian Seeks Himbo</a></li>
+</ul>
+<p>With love and a healthy disregard for the original project scope,</p>
+<p><strong>SerendipityEngine &amp; Glum</strong> 💚💜</p>
+</section></section><aside class="panel"><h2>Color anchors</h2><div class="colors"><label>Sydney<input id="syd" type="color" value="#f28a43"></label><label>Together<input id="green" type="color" value="#a7bf75"></label><label>Minjee<input id="minj" type="color" value="#c69be8"></label></div><div class="group"><h2>Geometry</h2><label class="control">Width <input id="width" type="number" min="320" max="4096" step="1" value="2560"></label><label class="control">Height <input id="height" type="number" min="240" max="4096" step="1" value="1440"></label><div id="geometryControls"></div><p class="hint">The arc passes through both bottom corners and the apex. For a shallow, non-folding color field, the apex rise must not exceed half the canvas width.</p></div><div class="group"><h2>Light &amp; color</h2><div id="lightControls"></div><p class="hint">Widths are Gaussian standard deviations, as a percentage of image height. Lightness and chroma floors are percentages of the local anchor blend in OKLab. Cool bend adds a gentle chromatic detour between green and purple, avoiding a gray midpoint.</p></div></aside></div></main>
+<script id="core">
+const defaults={width:2560,height:1440,syd:'#f28a43',green:'#a7bf75',minj:'#c69be8',apex:15,core:5,halo:28,coreMix:35,lightFloor:71,chromaFloor:73,chromaWidth:36,bend:4};
+const ranges={apex:[0,75,1,'Apex from top','%'],core:[1,20,0.5,'Core width','%'],halo:[5,80,1,'Halo width','%'],coreMix:[0,100,1,'Core contribution','%'],lightFloor:[35,100,1,'Lightness floor','%'],chromaFloor:[20,100,1,'Chroma floor','%'],chromaWidth:[5,100,1,'Chroma width','%'],bend:[0,12,0.5,'Cool transition bend','']};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const mix=(a,b,t)=>a+(b-a)*t;
+function toLab(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));const [r,g,b]=v;const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];}
+function linearRGB(L,a,b){let l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];}
+function inGamut(v){return v.every(x=>x>=-1e-7&&x<=1+1e-7);}
+function encode(L,a,b){let rgb=linearRGB(L,a,b);if(!inGamut(rgb)){let lo=0,hi=1;for(let i=0;i<10;i++){let mid=(lo+hi)/2;if(inGamut(linearRGB(L,a*mid,b*mid)))lo=mid;else hi=mid;}rgb=linearRGB(L,a*lo,b*lo);}return rgb.map(x=>{x=clamp(x);return Math.round(255*(x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055));});}
+function geometry(p){let a=p.width/(2*p.height),h=1-p.apex/100;if(h<=0||a+1e-10<h)throw Error('The apex is too high for this aspect ratio. Lower the apex or use a wider canvas.');let offset=(a*a-h*h)/(2*h),R=h+offset,theta=Math.atan2(offset,a);return {a,h,offset,R,theta};}
+function render(p,w,h){const g=geometry(p),S=toLab(p.syd),G=toLab(p.green),M=toLab(p.minj),out=new Uint8ClampedArray(w*h*4);const core=p.core/100,halo=p.halo/100,cw=p.chromaWidth/100,m=p.coreMix/100,lf=p.lightFloor/100,cf=p.chromaFloor/100,bend=p.bend/100;const denom=Math.PI/2-g.theta;
+for(let y=0,k=0;y<h;y++){const dy=1-y/(h-1)+g.offset;for(let x=0;x<w;x++,k+=4){let dx=(2*x/(w-1)-1)*g.a;let angle=Math.atan2(dy,Math.abs(dx));let t=clamp((angle-g.theta)/denom);let edge=dx>=0?M:S;let L=mix(edge[0],G[0],t),a=mix(edge[1],G[1],t),b=mix(edge[2],G[2],t);if(dx>=0){let q=bend*Math.sin(Math.PI*t);a-=.809016994*q;b-=.587785252*q;}let d=Math.abs(Math.hypot(dx,dy)-g.R);let bright=m*Math.exp(-.5*(d/core)**2)+(1-m)*Math.exp(-.5*(d/halo)**2);let chroma=cf+(1-cf)*Math.exp(-.5*(d/cw)**2);L*=lf+(1-lf)*bright;a*=chroma;b*=chroma;let rgb=encode(L,a,b);out[k]=rgb[0];out[k+1]=rgb[1];out[k+2]=rgb[2];out[k+3]=255;}}
+return out;}
+</script><script>
+const $=id=>document.getElementById(id);let timer, busy=false;for(const [key,[min,max,step,label,suffix]] of Object.entries(ranges)){const wrapper=document.createElement('div');wrapper.innerHTML=`<label class="control" for="${key}">${label}<output id="${key}Val"></output></label><input type="range" id="${key}" min="${min}" max="${max}" step="${step}" value="${defaults[key]}">`;$(key==='apex'?'geometryControls':'lightControls').append(wrapper);}
+function read(){let p={};for(const key of Object.keys(defaults))p[key]=typeof defaults[key]==='number'?Number($(key).value):$(key).value;return p;}
+function validate(p){for(let key of ['width','height'])if(!Number.isInteger(p[key])||p[key]<Number($(key).min)||p[key]>Number($(key).max))throw Error('Enter valid whole-number canvas dimensions.');return geometry(p);}
+function refreshLabels(){for(const [key,v] of Object.entries(ranges))$(key+'Val').textContent=$(key).value+v[4];}
+function paint(canvas,p,w,h){canvas.width=w;canvas.height=h;canvas.getContext('2d').putImageData(new ImageData(render(p,w,h),w,h),0,0);}
+function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error);}
+function preview(){try{let p=read(),g=validate(p),w=Math.min(960,p.width),h=Math.max(2,Math.round(w*p.height/p.width));paint($('preview'),p,w,h);$('geometry').textContent=`Circle center: ${(g.offset*p.height).toFixed(1)} px below bottom · Radius: ${(g.R*p.height).toFixed(1)} px · Minj: ${(g.theta*180/Math.PI).toFixed(2)}° · Green: 90° · Syd: ${(180-g.theta*180/Math.PI).toFixed(2)}°`;status('Preview ready.');$('download').disabled=busy;}catch(e){status(e.message,true);$('download').disabled=true;}}
+function schedule(){refreshLabels();clearTimeout(timer);timer=setTimeout(preview,80);}
+function apply(p){for(const key of Object.keys(defaults)){if(!(key in p))continue;let v=p[key];if(typeof defaults[key]==='number'){if(!Number.isFinite(v))continue;let el=$(key);v=clamp(v,Number(el.min),Number(el.max));}else if(!/^#[0-9a-f]{6}$/i.test(v))continue;$(key).value=v;}schedule();}
+for(const key of Object.keys(defaults))$(key).addEventListener('input',schedule);
+function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+$('download').onclick=()=>{if(busy)return;let p=read();try{validate(p);}catch(e){status(e.message,true);return;}busy=true;$('download').disabled=true;status('Rendering full-size PNG…');setTimeout(()=>{try{let c=document.createElement('canvas');paint(c,p,p.width,p.height);c.toBlob(blob=>{busy=false;$('download').disabled=false;if(blob){saveBlob(blob,`Minjneybow-${p.width}x${p.height}.png`);status('PNG exported.');}else status('Could not encode PNG.',true);},'image/png');}catch(e){busy=false;$('download').disabled=false;status(e.message,true);}},30);};
+$('save').onclick=()=>saveBlob(new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),'Minjneybow-settings.json');$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(f){let p=JSON.parse(await f.text());if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid settings file.');apply(p);}}catch(e){status(e.message,true);}finally{$('file').value='';}};$('reset').onclick=()=>apply(defaults);apply(defaults);
+</script></body></html>
